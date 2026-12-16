@@ -80,7 +80,7 @@ footer{text-align:center;background:#101b35;color:white;padding:25px}
     <p>④ Clients select workers.</p>
     <p>⑤ Work is submitted and reviewed.</p>
     <p>⑥ Payments are processed through the platform.</p>
-  </div>
+  </div><button class="btn" onclick="showLogin()">Login</button>
 </section>
 
 <section id="join">
@@ -89,7 +89,7 @@ footer{text-align:center;background:#101b35;color:white;padding:25px}
     <p>Connect with clients and talented freelancers.</p>
     <br>
     <button class="btn" onclick="showRegistration()">Join WorkEarn India</button>
-  </div>
+  </div><button class="btn" onclick="showLogin()">Login</button>
 </section>
 
 <!-- Registration Form -->
@@ -114,7 +114,35 @@ footer{text-align:center;background:#101b35;color:white;padding:25px}
   </button>
 
 </div>
-  
+  <!-- LOGIN FORM -->
+<div id="loginForm" style="display:none;">
+  <h2>Login to WorkEarn India</h2>
+
+  <input
+    type="email"
+    id="loginEmail"
+    placeholder="Enter your Email"
+    required
+  >
+
+  <input
+    type="password"
+    id="loginPassword"
+    placeholder="Enter your Password"
+    required
+  >
+
+  <button type="button" onclick="loginUser()">
+    Login
+  </button>
+
+  <p>
+    Don't have an account?
+    <button type="button" onclick="showRegistration()">
+      Register
+    </button>
+  </p>
+</div>
 <footer>
   <p>© 2026 WorkEarn India | All Rights Reserved</p>
   <p style="margin-top:10px;font-size:12px">India + International Freelance Marketplace</p>
@@ -146,13 +174,21 @@ footer{text-align:center;background:#101b35;color:white;padding:25px}
       }
     });
 function showRegistration() {
+  document.getElementById("loginForm").style.display = "none";
   document.getElementById("registrationForm").style.display = "block";
 
   document.getElementById("registrationForm").scrollIntoView({
     behavior: "smooth"
   });
 }
+function showLogin() {
+  document.getElementById("registrationForm").style.display = "none";
+  document.getElementById("loginForm").style.display = "block";
 
+  document.getElementById("loginForm").scrollIntoView({
+    behavior: "smooth"
+  });
+}
 async function registerUser() {
   const fullName = document.getElementById("fullName").value.trim();
   const email = document.getElementById("email").value.trim();
@@ -179,7 +215,26 @@ async function registerUser() {
     alert("Registration successful! Please check your email.");
   }
 }
-  
+  async function loginUser() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  if (!email || !password) {
+    alert("Please enter email and password!");
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    alert(error.message);
+  } else {
+    alert("Login successful!");
+  }
+  }
 </script>
 
 </body>
